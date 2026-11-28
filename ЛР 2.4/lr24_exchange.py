@@ -1,11 +1,8 @@
 from pathlib import Path
 import sys,secrets,hashlib,hmac,json,math
 
-root=Path(r'C:\Users\NIKITA\Desktop\Папочки\Третий курс')
-course=root/'Технологии защищённого документооборота'
-folder=course/'Не готовая лаба'/'ЛР 2.4'
+folder=Path(__file__).resolve().parent
 sys.path.insert(0,str(folder))
-sys.path.insert(1,str(course/'Готовая лаба'/'ЛР 2.3'))
 from mgm import selftest,encrypt,decrypt,pack,unpack
 
 P=int('''FFFFFFFFFFFFFFFFC90FDAA22168C234C4C6628B80DC1CD129024E088A67CC74
@@ -44,7 +41,7 @@ def verify(data,sig,y):
  return pow(G,h,P)==pow(y,a,P)*pow(a,b,P)%P
 
 selftest()
-doc=(course/'Готовая лаба'/'ЛР 2.1'/'Открытый документ — учебный приказ № 67К4.docx').read_bytes()
+doc=(folder/'Открытый документ — учебный приказ № 67К4.docx').read_bytes()
 (folder/'Открытый документ — учебный приказ № 67К4.docx').write_bytes(doc)
 aad='ЛР 2.4; вариант 19; приказ № 67К4; учебный макет; Сергеев Н. А. и виртуальный партнёр.\n'.encode()
 (folder/'Открытые данные обмена.txt').write_bytes(aad)
